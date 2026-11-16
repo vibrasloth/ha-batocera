@@ -29,6 +29,8 @@ Detection works by polling, so events arrive up to one poll interval late (10 s 
 
 Each one takes an optional `config_entry_id`. Without it, the service targets every Batocera instance.
 
+> `notify` and `message_box` are drawn by EmulationStation itself, so they **only appear in the ES menus, not over a running game**. Use `binary_sensor.<name>_game_running` (off) as a condition if the message matters.
+
 ## Setup
 
 1. **Enable remote access on Batocera.** By default, ES only answers on `127.0.0.1`. On the console, go to
@@ -40,7 +42,7 @@ Each one takes an optional `config_entry_id`. Without it, the service targets ev
 > The web API has no authentication. Once public access is on, anyone on your LAN can use it.
 > Game artwork URLs point directly at `http://<batocera>:1234/...`, so the browser viewing your dashboard must be able to reach Batocera.
 
-## Example automation
+## Example automations
 
 ```yaml
 automation:
@@ -52,7 +54,28 @@ automation:
       - service: light.turn_on
         target: { entity_id: light.living_room }
         data: { brightness_pct: 20 }
+
+  - alias: Restore lights when the game ends
+    trigger:
+      - platform: event
+        event_type: batocera_game_stopped
+    action:
+      - service: light.turn_on
+        target: { entity_id: light.living_room }
+        data: { brightness_pct: 100 }
+
+  # Messages only show in the ES menus, so only send them when no game is running.
+  - alias: Doorbell notice on Batocera
+    trigger:
+      - platform: state
+        entity_id: binary_sensor.front_doorbell
+        to: "on"
+    condition:
+      - condition: state
+        entity_id: binary_sensor.batocera_game_running
+        state: "off"
+    action:
       - service: batocera.notify
         data:
-          message: "Lights dimmed for {{ trigger.event.data.name }}"
+          message: "Someone is at the door"
 ```

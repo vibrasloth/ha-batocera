@@ -63,7 +63,7 @@
   "services": {
     "notify": {
       "name": "Show notification",
-      "description": "Show a popup notification in EmulationStation.",
+      "description": "Show a popup notification in EmulationStation. Only visible in the ES menus, not while a game is running.",
       "fields": {
         "message": {
           "name": "Message",
@@ -77,7 +77,7 @@
     },
     "message_box": {
       "name": "Show message box",
-      "description": "Show a message box in EmulationStation that must be dismissed.",
+      "description": "Show a message box in EmulationStation that must be dismissed. Only visible in the ES menus, not while a game is running.",
       "fields": {
         "message": {
           "name": "Message",
