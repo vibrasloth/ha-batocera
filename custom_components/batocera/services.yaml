@@ -1,0 +1,36 @@
+notify:
+  fields:
+    message:
+      required: true
+      example: "Dinner is ready!"
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: batocera
+
+message_box:
+  fields:
+    message:
+      required: true
+      example: "Time for bed"
+      selector:
+        text:
+          multiline: true
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: batocera
+
+launch_game:
+  fields:
+    path:
+      required: true
+      example: "/userdata/roms/snes/Super Mario World.sfc"
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: batocera

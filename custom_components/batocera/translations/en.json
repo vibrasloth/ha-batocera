@@ -1,0 +1,107 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Batocera",
+        "description": "On Batocera, enable Main menu > System settings > Frontend developer options > \"Enable public web API access\", then restart EmulationStation.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to Batocera. Check the host and that EmulationStation is running.",
+      "public_access_disabled": "Batocera refused the connection (403). Enable \"public web API access\" in EmulationStation.",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This Batocera instance is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Polling interval (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_game": {
+        "name": "Current game"
+      },
+      "current_system": {
+        "name": "Current system"
+      }
+    },
+    "binary_sensor": {
+      "game_running": {
+        "name": "Game running"
+      },
+      "idle": {
+        "name": "Idle"
+      }
+    },
+    "button": {
+      "emu_kill": {
+        "name": "Kill emulator"
+      },
+      "reload_games": {
+        "name": "Reload games"
+      },
+      "restart": {
+        "name": "Restart"
+      },
+      "quit": {
+        "name": "Quit EmulationStation"
+      }
+    }
+  },
+  "services": {
+    "notify": {
+      "name": "Show notification",
+      "description": "Show a popup notification in EmulationStation.",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "Text to display."
+        },
+        "config_entry_id": {
+          "name": "Batocera instance",
+          "description": "Only send to this instance (default: all)."
+        }
+      }
+    },
+    "message_box": {
+      "name": "Show message box",
+      "description": "Show a message box in EmulationStation that must be dismissed.",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "Text to display."
+        },
+        "config_entry_id": {
+          "name": "Batocera instance",
+          "description": "Only send to this instance (default: all)."
+        }
+      }
+    },
+    "launch_game": {
+      "name": "Launch game",
+      "description": "Launch a game by its ROM path on Batocera.",
+      "fields": {
+        "path": {
+          "name": "ROM path",
+          "description": "Full path, e.g. /userdata/roms/snes/game.sfc"
+        },
+        "config_entry_id": {
+          "name": "Batocera instance",
+          "description": "Only send to this instance (default: all)."
+        }
+      }
+    }
+  }
+}
