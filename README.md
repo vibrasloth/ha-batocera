@@ -2,6 +2,8 @@
 
 A custom integration that polls the web API built into Batocera's EmulationStation (port `1234`). It shows what game is playing and lets Home Assistant control the console.
 
+> **Unofficial.** This is a community project. It is not made, endorsed or supported by the Batocera.linux project. "Batocera" is used only to say which system this integration works with. Please report problems with this integration [here](https://github.com/vibrasloth/ha-batocera/issues), not to the Batocera team.
+
 ## Entities
 
 | Entity | Description |
@@ -36,7 +38,10 @@ Each one takes an optional `config_entry_id`. Without it, the service targets ev
 1. **Enable remote access on Batocera.** By default, ES only answers on `127.0.0.1`. On the console, go to
    *Main menu → System settings → Frontend developer options → Enable public web API access*, then restart ES.
    To check it worked: `curl http://batocera.local:1234/runningGame`
-2. **Install:** copy `custom_components/batocera` into your HA `config/custom_components/`, or add this repo to HACS as a custom repository (type: Integration). Then restart Home Assistant.
+2. **Install:**
+   - **Marketplace (Home Assistant 2026.11+):** *Settings → Marketplace → ⋮ → Custom repositories*, add `https://github.com/vibrasloth/ha-batocera` (type: Integration), then install **Batocera**.
+   - **HACS (Home Assistant 2026.10 and older):** *HACS → ⋮ → Custom repositories*, same URL and type, then install **Batocera** and restart Home Assistant.
+   - **Manual:** copy `custom_components/batocera` into your HA `config/custom_components/` and restart Home Assistant.
 3. Go to *Settings → Devices & services → Add integration → Batocera* and enter the host (and port, if it isn't 1234).
 
 > The web API has no authentication. Once public access is on, anyone on your LAN can use it.
